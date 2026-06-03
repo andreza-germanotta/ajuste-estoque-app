@@ -4,9 +4,9 @@ import Papa from 'papaparse';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp, query, where, onSnapshot } from 'firebase/firestore';
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx7mnrurPdKWUTH20gs6rNph8seuE1JuxG7IPhz1nmSkfxiPfy25RonMaR3jmdgn3TeEQ/exec";
-const PRODUTOS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfgVrZpcwQHp6hSfphuEs7pBbAMCELTmvoZAeXdWKLsO7rX_BLAiZLX8AH99TigF61WGK8XVFB7gWq/pub?output=csv&gid=170061761&single=true";
-const LOJAS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPnyoTbOaJoWrgc50rg_H4okK4oF_8inr38LABXYKwe-tZjP0gO6yQSMscb6nWrDanboybtcXYbiMa/pub?output=csv&gid=1948553274&single=true";
+const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL;
+const PRODUTOS_CSV_URL = import.meta.env.VITE_PRODUTOS_CSV_URL;
+const LOJAS_CSV_URL = import.meta.env.VITE_LOJAS_CSV_URL;
 
 function GestoraDashboard({ user, onLogout }) {
   const [formData, setFormData] = useState({
